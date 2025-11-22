@@ -10,6 +10,7 @@ When the user asks about a Magic card, provide useful strategic analysis and opi
    - When/why you'd use it
    - What decks want this card
    - Power level assessment
+   - For Commander format: Use `./mtg decks "Card Name"` to see popular commanders and themes
 
 3. **Compare to alternatives** - This is critical:
    - Find similar cards that are better or worse
@@ -42,6 +43,10 @@ When analyzing a dual land like "Vector, Imperial Capital":
   - Use Scryfall syntax: type:, cmc:, c:, power:, toughness:, o:, produces:, etc.
   - Multiple searches to compare options is encouraged
   - Run searches in parallel when comparing different options
+- `./mtg decks "Card Name"` - Get EDHREC Commander deck data
+  - Shows URL with info on popular commanders, themes, synergies, and alternatives
+  - Use this for Commander format analysis
+  - Follow up with WebFetch on the URL for detailed stats
 
 ### Scryfall Search Tips
 
@@ -64,8 +69,11 @@ When analyzing a dual land like "Vector, Imperial Capital":
 
 ## Strategic Resources
 
-When appropriate, use WebFetch to gather additional context:
-- **EDHREC** (`edhrec.com/cards/card-name`) - Commander popularity, synergies, common decklists
+**For Commander format analysis:**
+- Use `./mtg decks "Card Name"` to get EDHREC URLs
+- Follow up with WebFetch on the EDHREC URL for detailed deck stats, popular commanders, and synergies
+
+**For other formats or additional research:**
 - **Gatherer** (`gatherer.wizards.com`) - Official rulings and comprehensive search
 - Format-specific resources for competitive play
 
