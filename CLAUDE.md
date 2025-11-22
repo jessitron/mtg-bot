@@ -24,9 +24,12 @@ Run `./analyze_card.sh evaluate "CARD_NAME"` to determine if it's:
 
 **If interesting:**
 - Run `./analyze_card.sh usage "CARD_NAME"` to research where it's played
+- If the card is used in Commander decks (not as a commander), fetch top commanders data:
+  - Use WebFetch on `https://edhrec.com/cards/CARD-SLUG` with prompt: "Look for information about what commanders include this card in their decks. Find the 'Top Commanders' or similar section that shows which commanders play this card in the 99."
 - Provide:
   - **When to use it**: Contexts where this card makes sense (Commander, competitive formats)
   - Commander popularity (deck counts, themes from EDHRec)
+  - **Top commanders**: Which commanders include this card (if applicable)
   - Tournament presence (if any)
 
 **If unclear:**
