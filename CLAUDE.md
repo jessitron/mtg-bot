@@ -21,6 +21,12 @@ Run `./analyze_card.sh evaluate "CARD_NAME"` to determine if it's:
   - **When to use it**: Contexts where this card makes sense (budget, limited, casual)
   - **Strictly better alternatives**: Cards that do the same thing but better
   - **Similar cards with different tradeoffs**: Cards at similar power level with different upsides
+  - **Themed deck analysis**: Consider if this card fits in Commander decks that need redundancy
+    - Strongly themed decks often need 8-12+ cards that do the same thing for consistency
+    - Even "poor" cards can be valuable as the 6th-10th option when the deck needs depth
+    - Explain what deck archetypes want this depth (aristocrats, reanimator, tribal, etc.)
+    - Explain WHY those decks need multiple copies of this effect type
+    - Example: "If your deck wants 10 ways to recur creatures, Fight On! could easily be in slots 7-10 alongside Ghoulcaller's Chant, Disentomb, Phyrexian Reclamation, etc."
 
 **If interesting:**
 - Run `./analyze_card.sh usage "CARD_NAME"` to research where it's played
