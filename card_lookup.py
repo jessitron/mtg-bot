@@ -6,6 +6,7 @@ Command-line tool for looking up Magic: The Gathering cards.
 import sys
 import argparse
 from scryfall import ScryfallClient, format_card_info, format_rulings
+from edhrec import EDHRECClient, format_deck_info
 
 
 def main():
@@ -26,6 +27,10 @@ def main():
     # Rulings lookup
     rulings_parser = subparsers.add_parser('rulings', help='Get rulings for a card')
     rulings_parser.add_argument('card_name', nargs='+', help='Name of the card')
+
+    # EDHREC deck data
+    decks_parser = subparsers.add_parser('decks', help='Get EDHREC Commander deck data')
+    decks_parser.add_argument('card_name', nargs='+', help='Name of the card')
 
     args = parser.parse_args()
 
@@ -69,6 +74,12 @@ def main():
             print(f"Rulings for: {card['name']}\n")
             rulings = client.get_rulings(card['id'])
             print(format_rulings(rulings))
+
+        elif args.command == 'decks':
+            card_name = ' '.join(args.card_name)
+            edhrec_client = EDHRECClient()
+            deck_data = edhrec_client.get_card_data(card_name)
+            print(format_deck_info(deck_data))
 
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)

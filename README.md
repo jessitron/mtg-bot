@@ -34,6 +34,18 @@ This project provides card lookup and analysis capabilities using the Scryfall A
 ./mtg rulings "Delver of Secrets"
 ```
 
+**Get Commander deck data from EDHREC:**
+```bash
+./mtg decks "Chaos Warp"
+./mtg decks "Rhystic Study"
+```
+
+Returns EDHREC URL with info on:
+- Top commanders running the card
+- Deck themes and strategies
+- High-synergy cards
+- Similar alternatives
+
 ### Scryfall Search Syntax
 
 Common search parameters:
@@ -53,6 +65,7 @@ Examples:
 
 - `mtg` - Executable wrapper script (use this)
 - `scryfall.py` - Scryfall API client library
+- `edhrec.py` - EDHREC URL generator for Commander deck data
 - `card_lookup.py` - CLI tool implementation
 - `CLAUDE.md` - Instructions for strategic card analysis
 
