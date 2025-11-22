@@ -1,11 +1,33 @@
 # MTG Bot - Agent Instructions
 
-## Magic: The Gathering card analysis
+## Magic: The Gathering card analysis workflow
 
-When analyzing MTG cards:
-1. Look up the card using Scryfall API (https://api.scryfall.com/cards/named?fuzzy=CARD_NAME)
-2. Provide basic card details (type, mana cost, abilities, rarity, price)
-3. When asked about usage or quality, also provide:
-   - **When to use it**: Contexts where this card makes sense (budget, limited, casual, competitive)
-   - **Strictly better alternatives**: Cards that do the same thing but better (e.g., for tapped duals: shock lands, fast lands, check lands, pain lands)
-   - **Similar cards with different tradeoffs**: Cards at similar power level but with different upsides (e.g., for tapped duals: Temple scry lands, gain life lands, cycling lands)
+When the user asks about an MTG card, follow this workflow:
+
+### 1. Look up the card
+Use Scryfall API: `https://api.scryfall.com/cards/named?fuzzy=CARD_NAME`
+
+### 2. Classify the card
+Run `./analyze_card.sh evaluate "CARD_NAME"` to determine if it's:
+- **poor** - Simple/weak card that needs better alternatives
+- **interesting** - Complex/powerful card worth researching
+- **unclear** - Ask the user what they want to know
+
+### 3. Take appropriate action
+
+**If poor:**
+- Run `./analyze_card.sh alternatives "CARD_NAME"` to find better options
+- Provide:
+  - **When to use it**: Contexts where this card makes sense (budget, limited, casual)
+  - **Strictly better alternatives**: Cards that do the same thing but better
+  - **Similar cards with different tradeoffs**: Cards at similar power level with different upsides
+
+**If interesting:**
+- Run `./analyze_card.sh usage "CARD_NAME"` to research where it's played
+- Provide:
+  - **When to use it**: Contexts where this card makes sense (Commander, competitive formats)
+  - Commander popularity (deck counts, themes from EDHRec)
+  - Tournament presence (if any)
+
+**If unclear:**
+- Ask the user whether they want alternatives or usage analysis
