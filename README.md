@@ -2,9 +2,26 @@
 
 A collection of tools for analyzing Magic: The Gathering cards and building decks. Designed to provide strategic insights, comparisons, and recommendations beyond just card data.
 
+## Installation
+
+```bash
+# Create virtual environment
+python3 -m venv venv
+
+# Activate virtual environment
+source venv/bin/activate  # On macOS/Linux
+# or
+venv\Scripts\activate     # On Windows
+
+# Install dependencies
+pip install pyedhrec
+```
+
+The `./mtg` script automatically uses the virtual environment if it exists, otherwise falls back to system Python.
+
 ## What This Does
 
-This project provides card lookup and analysis capabilities using the Scryfall API. When you ask about a card, you'll get:
+This project provides card lookup and analysis capabilities using the Scryfall API and EDHREC data. When you ask about a card, you'll get:
 
 - Complete card information (text, cost, type, stats)
 - Official rulings and clarifications
@@ -37,14 +54,34 @@ This project provides card lookup and analysis capabilities using the Scryfall A
 **Get Commander deck data from EDHREC:**
 ```bash
 ./mtg decks "Chaos Warp"
-./mtg decks "Rhystic Study"
+./mtg decks "Ashe, Princess of Dalmasca"
 ```
 
-Returns EDHREC URL with info on:
-- Top commanders running the card
-- Deck themes and strategies
-- High-synergy cards
-- Similar alternatives
+Returns detailed EDHREC statistics:
+- Deck counts and popularity (e.g., "77 decks as commander")
+- Average deck price
+- Salt score (how "annoying" the card is perceived)
+- High-synergy cards with synergy percentages
+- Similar commanders or alternatives
+- Direct link to EDHREC page for more details
+
+**Example output:**
+```
+=== EDHREC Data for Ashe, Princess of Dalmasca ===
+
+As Commander: 77 decks (avg $626)
+Salt Score: 0.31
+
+High Synergy Cards:
+  • Ancient Den (47% synergy, 41 decks)
+  • Voyager Quickwelder (45% synergy, 36 decks)
+  • Foundry Inspector (45% synergy, 39 decks)
+  • Buried Ruin (42% synergy, 40 decks)
+
+Similar Commanders:
+  • Zur the Enchanter
+  • Akiri, Fearless Voyager
+```
 
 ### Scryfall Search Syntax
 
@@ -65,9 +102,10 @@ Examples:
 
 - `mtg` - Executable wrapper script (use this)
 - `scryfall.py` - Scryfall API client library
-- `edhrec.py` - EDHREC URL generator for Commander deck data
+- `edhrec.py` - EDHREC data fetcher using pyedhrec library
 - `card_lookup.py` - CLI tool implementation
 - `CLAUDE.md` - Instructions for strategic card analysis
+- `venv/` - Python virtual environment (not in repo)
 
 ## Design Philosophy
 
