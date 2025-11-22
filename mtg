@@ -1,0 +1,5 @@
+#!/bin/bash
+# MTG card lookup tool - wrapper script for card_lookup.py
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$SCRIPT_DIR/card_lookup.py" "$@"
