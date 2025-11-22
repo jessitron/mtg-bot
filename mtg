@@ -2,4 +2,10 @@
 # MTG card lookup tool - wrapper script for card_lookup.py
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec python3 "$SCRIPT_DIR/card_lookup.py" "$@"
+
+# Use virtual environment if it exists, otherwise fall back to system python3
+if [ -f "$SCRIPT_DIR/venv/bin/python3" ]; then
+    exec "$SCRIPT_DIR/venv/bin/python3" "$SCRIPT_DIR/card_lookup.py" "$@"
+else
+    exec python3 "$SCRIPT_DIR/card_lookup.py" "$@"
+fi
