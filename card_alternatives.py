@@ -75,8 +75,15 @@ def _find_spell_alternatives(card_data: Dict[str, Any], max_results: int) -> Dic
     }
 
     # Determine spell category
-    if 'draw' in oracle_text and 'card' in oracle_text:
-        # Card draw spell
+    is_card_draw = (
+        ('draw' in oracle_text and 'card' in oracle_text) or
+        ('into your hand' in oracle_text) or
+        ('to your hand' in oracle_text) or
+        ('look at' in oracle_text and 'put' in oracle_text and 'hand' in oracle_text)
+    )
+
+    if is_card_draw:
+        # Card draw/selection spell
         spell_type = 'Instant' if 'Instant' in card_type else 'Sorcery'
         query = f"t:{spell_type} o:draw c<={colors} cmc<={cmc+1} usd>0.50"
         alternatives["strictly_better"] = _search_and_filter(query, max_results, exclude_name=card_data['name'])
