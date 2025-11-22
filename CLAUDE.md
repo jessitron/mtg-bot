@@ -44,9 +44,11 @@ When analyzing a dual land like "Vector, Imperial Capital":
   - Multiple searches to compare options is encouraged
   - Run searches in parallel when comparing different options
 - `./mtg decks "Card Name"` - Get EDHREC Commander deck data
-  - Shows URL with info on popular commanders, themes, synergies, and alternatives
+  - Returns deck counts, average prices, and synergy percentages
+  - Shows high-synergy cards with specific percentages
+  - Lists similar commanders for comparison
   - Use this for Commander format analysis
-  - Follow up with WebFetch on the URL for detailed stats
+  - Includes EDHREC URL if you need more detailed info
 
 ### Scryfall Search Tips
 
@@ -70,8 +72,9 @@ When analyzing a dual land like "Vector, Imperial Capital":
 ## Strategic Resources
 
 **For Commander format analysis:**
-- Use `./mtg decks "Card Name"` to get EDHREC URLs
-- Follow up with WebFetch on the EDHREC URL for detailed deck stats, popular commanders, and synergies
+- Use `./mtg decks "Card Name"` to get EDHREC data directly
+- Data includes deck counts, synergy percentages, and similar commanders
+- If you need more detailed information beyond what the command provides, use WebFetch on the EDHREC URL
 
 **For other formats or additional research:**
 - **Gatherer** (`gatherer.wizards.com`) - Official rulings and comprehensive search
