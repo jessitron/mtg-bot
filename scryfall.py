@@ -114,28 +114,59 @@ def format_card_info(card: Dict[str, Any]) -> str:
     """Format card data into a readable string."""
     lines = []
 
-    # Name and mana cost
-    name = card.get('name', 'Unknown')
-    mana_cost = card.get('mana_cost', '')
-    lines.append(f"{name} {mana_cost}")
+    # Check if this is a double-faced card or similar (card_faces array)
+    card_faces = card.get('card_faces', [])
 
-    # Type line
-    type_line = card.get('type_line', '')
-    lines.append(type_line)
+    if card_faces:
+        # Format each face separately
+        for i, face in enumerate(card_faces):
+            if i > 0:
+                lines.append("\n" + "="*60 + "\n")
 
-    # Oracle text
-    oracle_text = card.get('oracle_text', '')
-    if oracle_text:
-        lines.append("")
-        lines.append(oracle_text)
+            # Name and mana cost for this face
+            face_name = face.get('name', 'Unknown')
+            face_mana_cost = face.get('mana_cost', '')
+            lines.append(f"{face_name} {face_mana_cost}")
 
-    # Power/Toughness or Loyalty
-    if 'power' in card and 'toughness' in card:
-        lines.append(f"\n{card['power']}/{card['toughness']}")
-    elif 'loyalty' in card:
-        lines.append(f"\nLoyalty: {card['loyalty']}")
+            # Type line
+            face_type_line = face.get('type_line', '')
+            lines.append(face_type_line)
 
-    # Set info
+            # Oracle text
+            face_oracle_text = face.get('oracle_text', '')
+            if face_oracle_text:
+                lines.append("")
+                lines.append(face_oracle_text)
+
+            # Power/Toughness or Loyalty
+            if 'power' in face and 'toughness' in face:
+                lines.append(f"\n{face['power']}/{face['toughness']}")
+            elif 'loyalty' in face:
+                lines.append(f"\nLoyalty: {face['loyalty']}")
+    else:
+        # Regular single-faced card
+        # Name and mana cost
+        name = card.get('name', 'Unknown')
+        mana_cost = card.get('mana_cost', '')
+        lines.append(f"{name} {mana_cost}")
+
+        # Type line
+        type_line = card.get('type_line', '')
+        lines.append(type_line)
+
+        # Oracle text
+        oracle_text = card.get('oracle_text', '')
+        if oracle_text:
+            lines.append("")
+            lines.append(oracle_text)
+
+        # Power/Toughness or Loyalty
+        if 'power' in card and 'toughness' in card:
+            lines.append(f"\n{card['power']}/{card['toughness']}")
+        elif 'loyalty' in card:
+            lines.append(f"\nLoyalty: {card['loyalty']}")
+
+    # Set info (same for all card types)
     set_name = card.get('set_name', '')
     rarity = card.get('rarity', '').capitalize()
     lines.append(f"\n{set_name} - {rarity}")
