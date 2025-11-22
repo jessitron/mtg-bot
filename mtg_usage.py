@@ -59,6 +59,7 @@ class UsageAnalyzer:
             - rank: Popularity rank
             - num_decks: Number of decks
             - themes: Popular themes/archetypes
+            - top_commanders: List of commanders that include this card (if not a commander)
             - url: Link to EDHRec page
         """
         # Convert card name to EDHRec URL format
@@ -74,6 +75,7 @@ class UsageAnalyzer:
             "rank": None,
             "num_decks": None,
             "themes": [],
+            "top_commanders": [],
             "url": url,
             "found": False
         }
@@ -82,6 +84,7 @@ class UsageAnalyzer:
             time.sleep(0.1)  # Rate limiting
             response = self.session.get(url, timeout=5)
 
+            is_commander = False
             if response.status_code == 200:
                 soup = BeautifulSoup(response.content, 'html.parser')
 
@@ -94,6 +97,7 @@ class UsageAnalyzer:
                 if deck_match:
                     data["num_decks"] = deck_match.group(1).replace(',', '')
                     data["found"] = True
+                    is_commander = True
 
                 # Pattern: "#X" or "Rank: X"
                 rank_match = re.search(r'#([\d,]+)', text)
@@ -108,25 +112,88 @@ class UsageAnalyzer:
                         themes.append(theme_text)
                 data["themes"] = themes[:5]  # Top 5 themes
 
-            else:
-                # Not a commander, try cards page
-                url = f"https://edhrec.com/cards/{card_slug}"
-                data["url"] = url
-                response = self.session.get(url, timeout=5)
+            # Always check cards page for "top commanders" data
+            # (card could be both a commander AND used in other decks)
+            cards_url = f"https://edhrec.com/cards/{card_slug}"
+            time.sleep(0.1)  # Rate limiting
+            cards_response = self.session.get(cards_url, timeout=5)
 
-                if response.status_code == 200:
-                    soup = BeautifulSoup(response.content, 'html.parser')
-                    text = soup.get_text()
+            if cards_response.status_code == 200:
+                cards_soup = BeautifulSoup(cards_response.content, 'html.parser')
 
+                # If we didn't find it as a commander, get deck count from cards page
+                if not is_commander:
+                    text = cards_soup.get_text()
                     deck_match = re.search(r'([\d,]+)\s+decks?', text, re.IGNORECASE)
                     if deck_match:
                         data["num_decks"] = deck_match.group(1).replace(',', '')
                         data["found"] = True
+                    data["url"] = cards_url
+
+                # Get top commanders that include this card
+                data["top_commanders"] = self._get_top_commanders(cards_soup)
 
         except Exception as e:
             data["error"] = str(e)
 
         return data
+
+    def _get_top_commanders(self, soup: BeautifulSoup) -> List[Dict[str, Any]]:
+        """
+        Extract top commanders that include this card from EDHRec page.
+
+        Args:
+            soup: BeautifulSoup object of the card's EDHRec page
+
+        Returns:
+            List of dictionaries with:
+            - name: Commander name
+            - decks: Number of decks
+            - percentage: Inclusion percentage
+        """
+        commanders = []
+
+        try:
+            # Look for links to commander pages, which typically contain the data we want
+            # EDHRec uses /commanders/ URLs for commander links
+            for link in soup.find_all('a', href=re.compile(r'/commanders/')):
+                # Get the text content around this link
+                parent = link.find_parent(['div', 'li', 'tr', 'td'])
+                if not parent:
+                    continue
+
+                commander_name = link.get_text().strip()
+                if not commander_name or len(commander_name) < 3:
+                    continue
+
+                parent_text = parent.get_text()
+
+                # Look for deck count and percentage in the parent element
+                # Pattern: "X decks (Y%)" or "X decks Y%"
+                deck_pattern = r'([\d,]+)\s+decks?\s*\(?([\d.]+)%\)?'
+                match = re.search(deck_pattern, parent_text)
+
+                if match:
+                    deck_count = match.group(1).replace(',', '')
+                    percentage = match.group(2)
+
+                    # Avoid duplicates
+                    if not any(c['name'] == commander_name for c in commanders):
+                        commanders.append({
+                            "name": commander_name,
+                            "decks": deck_count,
+                            "percentage": percentage
+                        })
+
+                        # Stop after 5 commanders
+                        if len(commanders) >= 5:
+                            break
+
+        except Exception as e:
+            # Silently fail - this is supplementary data
+            pass
+
+        return commanders
 
     def _get_competitive_data(self, card_name: str) -> Dict[str, Any]:
         """
@@ -181,6 +248,13 @@ def format_usage_report(card_name: str, usage_data: Dict[str, Any]) -> str:
             lines.append(f"  - Ranked #{commander['rank']}")
         if commander.get("themes"):
             lines.append(f"  - Popular themes: {', '.join(commander['themes'][:3])}")
+
+        # Show top commanders that include this card (if not a commander itself)
+        if commander.get("top_commanders"):
+            lines.append(f"  - Top commanders including this card:")
+            for cmd in commander["top_commanders"]:
+                lines.append(f"    • {cmd['name']} - {cmd['decks']} decks ({cmd['percentage']}%)")
+
         lines.append(f"  - EDHRec: {commander['url']}")
     else:
         lines.append("**Commander/EDH:** Not commonly played")
