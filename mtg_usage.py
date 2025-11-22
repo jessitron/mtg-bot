@@ -62,6 +62,10 @@ class UsageAnalyzer:
             - url: Link to EDHRec page
         """
         # Convert card name to EDHRec URL format
+        # Handle double-faced cards (DFCs) - use only the front face
+        if '//' in card_name:
+            card_name = card_name.split('//')[0].strip()
+
         card_slug = card_name.lower().replace(' ', '-').replace(',', '').replace("'", '')
 
         # Try commander page first
