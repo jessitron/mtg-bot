@@ -87,13 +87,15 @@ python card_alternatives.py "Resentful Revelation"
 
 ### `mtg_usage.py` - Format Usage Analysis
 For interesting cards, researches:
-- **Commander/EDH**: Deck counts, popularity rank, themes (via EDHRec scraping)
+- **Commander/EDH**: Deck counts, popularity rank, themes, top commanders that include this card (via EDHRec scraping)
 - **Competitive**: Tournament presence (placeholder for future)
 - **Format legality**: Standard, Modern, Legacy, etc.
 
 ```bash
 python mtg_usage.py "Clive, Ifrit's Dominant"
 ```
+
+**Note**: EDHRec uses client-side rendering, making "top commanders" extraction challenging. The full Claude Code workflow supplements this with WebFetch for complete data.
 
 ## Workflow
 
