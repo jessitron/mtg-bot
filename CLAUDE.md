@@ -39,16 +39,84 @@ When analyzing a dual land like "Vector, Imperial Capital":
 - `./mtg name "Card Name" --rulings` - Get card + rulings
 - `./mtg rulings "Card Name"` - Just rulings
 - `./mtg search "query"` - Search (e.g., "type:instant cmc:1 c:blue")
-  - Use Scryfall syntax: type:, cmc:, c:, power:, toughness:, etc.
+  - Use Scryfall syntax: type:, cmc:, c:, power:, toughness:, o:, produces:, etc.
   - Multiple searches to compare options is encouraged
+  - Run searches in parallel when comparing different options
+
+### Scryfall Search Tips
+
+**Finding alternatives to a card:**
+1. Identify the key characteristics (mana cost, effect, card type)
+2. Search for similar cards with potential upgrades
+3. Look up specific promising alternatives to compare details
+
+**Common search patterns:**
+- Creatures: `type:creature cmc:X power>=Y c:color`
+- Removal: `type:instant o:"destroy target" c:color cmc<=X`
+- Dual lands: `type:land produces:B produces:R` (then add modifiers like `o:surveil`)
+- Ramp: `o:"add" o:"mana" cmc<=2 -type:land` (non-land ramp)
+- Card draw: `o:"draw" c:blue type:instant cmc<=3`
+
+**Use comparison operators:**
+- `cmc<=2` - CMC 2 or less
+- `power>=4` - Power 4 or greater
+- `toughness>2` - Toughness greater than 2
 
 ## Strategic Resources
 
-When appropriate, reference:
-- EDHREC for Commander popularity and synergies
+When appropriate, use WebFetch to gather additional context:
+- **EDHREC** (`edhrec.com/cards/card-name`) - Commander popularity, synergies, common decklists
+- **Gatherer** (`gatherer.wizards.com`) - Official rulings and comprehensive search
+- Format-specific resources for competitive play
+
+Reference these concepts:
 - Common deck archetypes (aggro, control, combo, midrange)
-- Format considerations (Standard, Modern, Commander, etc.)
-- Price tiers (bulk, budget, mid-range, expensive)
+- Format considerations (Standard, Modern, Commander, Legacy, etc.)
+- Power level tiers (casual, optimized casual, competitive)
+
+## Card Type Specific Analysis
+
+**Lands:**
+- Tempo: Does it enter tapped? Can it enter untapped conditionally?
+- Utility: Any effects besides mana production?
+- Types: Does it have basic land types? (matters for fetchlands, checks)
+- Compare to: Shock lands, check lands, surveil lands, pathway lands
+
+**Creatures:**
+- Efficiency: Power/toughness vs mana cost
+- Evasion/Protection: Flying, hexproof, indestructible?
+- ETB/death triggers: Additional value?
+- Compare to: Format staples at similar costs
+
+**Removal:**
+- Flexibility: How many targets? Any restrictions?
+- Speed: Instant vs sorcery
+- Cost efficiency: Mana cost vs impact
+- Compare to: Path to Exile, Fatal Push, Lightning Bolt (the benchmarks)
+
+**Card Draw/Advantage:**
+- Cards per mana: How efficient is it?
+- Conditions: Any hoops to jump through?
+- Speed: Instant vs sorcery
+- Compare to: Format-defining draw spells
+
+## Pricing Guidance
+
+Provide rough price context using these tiers:
+- **Bulk/Free:** $0.10 or less (most commons)
+- **Budget:** $0.25 - $2 (playable commons/uncommons, some rares)
+- **Mid-range:** $3 - $10 (solid rares)
+- **Expensive:** $10+ (format staples, powerful rares/mythics)
+
+You can estimate prices based on rarity and power level, but note when you're estimating. When in doubt, suggest the user check current prices on TCGPlayer or similar.
+
+## Format Considerations
+
+**Standard:** Fast-changing, focus on currently legal sets
+**Pioneer/Modern:** Emphasize efficiency and format-defining cards
+**Commander:** Focus on synergy, politics, casual vs competitive (cEDH)
+**Legacy/Vintage:** Power level is extremely high, reserved list matters
+**Pauper:** Commons only, surprisingly deep format
 
 ## Style
 
@@ -57,3 +125,5 @@ When appropriate, reference:
 - Include specific card examples (look them up!)
 - Mention prices when relevant to budget concerns
 - Focus on "should I run this?" not just "what does this do?"
+- When analyzing a card, look up 2-3 alternatives to compare
+- Use parallel tool calls to look up multiple cards at once efficiently
